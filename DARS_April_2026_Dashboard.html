@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARS Solutions — April 2026 Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #065A82 0%, #1C7293 50%, #00B4D8 100%);
+            color: #333;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #065A82;
+        }
+
+        .month-nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .month-nav button {
+            background: #1C7293;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .month-nav button:hover {
+            background: #00B4D8;
+        }
+
+        .month-nav span {
+            font-weight: 600;
+            color: #065A82;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #1C7293;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #00B4D8;
+        }
+
+        .btn-print {
+            background: #27AE60;
+        }
+
+        .btn-print:hover {
+            background: #229954;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #065A82;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Phase Badges */
+        .phase-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+
+        .phase-MSD { background: #1F4E79; }
+        .phase-FDR { background: #4472C4; }
+        .phase-Dev { background: #548235; }
+        .phase-I&T { background: #ED7D31; }
+        .phase-Rollout { background: #7030A0; }
+        .phase-Done { background: #27AE60; }
+        .phase-TBD { background: #BF8F00; }
+        .phase-Active { background: #1565C0; }
+        .phase-??? { background: #888; }
+
+        /* Project Cards */
+        .project-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            border-color: #00B4D8;
+            background: white;
+        }
+
+        .project-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #065A82;
+            margin-bottom: 8px;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .project-meta span {
+            color: #666;
+        }
+
+        .project-notes {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+            padding-top: 8px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #f5f5f5;
+            border-bottom: 2px solid #1C7293;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #065A82;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Heatmap Grid */
+        .heatmap-grid {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .matrix-table th {
+            background: #065A82;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .matrix-table td.person-name {
+            text-align: left;
+            font-weight: 500;
+            background: #f5f5f5;
+            color: #065A82;
+            max-width: 120px;
+        }
+
+        .allocation-cell {
+            font-weight: 600;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .allocation-0 { background: white; color: #999; }
+        .allocation-low { background: rgba(26, 188, 156, 0.3); color: #27AE60; }
+        .allocation-medium { background: rgba(26, 188, 156, 0.6); color: #229954; }
+        .allocation-high { background: rgba(0, 180, 216, 0.8); color: white; }
+        .allocation-over { background: #e74c3c; color: white; }
+
+        .total-cell {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .total-100 { background: #27AE60; color: white; }
+        .total-under { background: #f39c12; color: white; }
+        .total-over { background: #e74c3c; color: white; }
+
+        /* Risks & Milestones */
+        .risks-milestones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .risk-item,
+        .milestone-item {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .risk-item {
+            background: #fff5f5;
+            border-left: 4px solid #e74c3c;
+            color: #c0392b;
+        }
+
+        .milestone-item {
+            background: #f0f9ff;
+            border-left: 4px solid #1C7293;
+            color: #065A82;
+        }
+
+        .risk-icon,
+        .milestone-icon {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Timeline Styles */
+        .timeline-container {
+            overflow-x: auto;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .timeline-table th {
+            padding: 10px 16px;
+            text-align: center;
+            background: #065A82;
+            color: white;
+            font-weight: 600;
+        }
+
+        .timeline-table th:first-child {
+            text-align: left;
+            min-width: 220px;
+        }
+
+        .timeline-table td {
+            padding: 8px 4px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .timeline-table td:first-child {
+            font-weight: 500;
+            color: #1A1A2E;
+            padding-left: 12px;
+        }
+
+        .timeline-bar {
+            display: block;
+            padding: 6px 8px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 11px;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .bar-MSD { background: #1F4E79; }
+        .bar-FDR { background: #4472C4; }
+        .bar-Dev { background: #548235; }
+        .bar-IT { background: #ED7D31; }
+        .bar-Rollout { background: #7030A0; }
+        .bar-Done { background: #27AE60; color: white; }
+        .bar-TBD { background: #FEF9E7; color: #BF8F00; border: 1px dashed #BF8F00; }
+        .bar-Active { background: #E3F2FD; color: #1565C0; border: 1px solid #1565C0; }
+        .bar-unknown { background: #f0f0f0; color: #888; border: 1px dashed #888; }
+
+        .timeline-owner {
+            font-size: 11px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .month-header {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            header {
+                page-break-after: avoid;
+            }
+
+            section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .month-nav,
+            .header-actions {
+                display: none;
+            }
+
+            .project-card {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .risks-milestones {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .header-title,
+            .header-actions {
+                width: 100%;
+            }
+
+            .project-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .heatmap-grid {
+                overflow-x: scroll;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-title">
+                <h1>DARS Solutions — April 2026</h1>
+                <div class="month-nav">
+                    <button onclick="alert('Month navigation is a placeholder for future functionality')">←</button>
+                    <span>April 2026</span>
+                    <button onclick="alert('Month navigation is a placeholder for future functionality')">→</button>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-print" onclick="window.print()">🖨 Print Dashboard</button>
+            </div>
+        </header>
+
+        <!-- Section 1: DAGS Projects -->
+        <section>
+            <h2>📊 DAGS Projects (April 2026)</h2>
+            <div class="project-cards">
+                <div class="project-card">
+                    <h3>SecOps Inc 12 (Legacy)</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Rollout">Rollout</span>
+                        <span>Brad</span>
+                    </div>
+                    <div class="project-notes">Go-live ~4/20.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>WV2D Increment C</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-FDR">FDR</span>
+                        <span>Kyle / Chad</span>
+                    </div>
+                    <div class="project-notes">Kyle 100% FDR.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>AURA (Auto Min Acct)</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Dev">Dev</span>
+                        <span>Josh / Jeff</span>
+                    </div>
+                    <div class="project-notes">Jeff 100% dev. Complete May 15.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Cortex NextGen Change</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Active">Active</span>
+                        <span>Lex / MVH</span>
+                    </div>
+                    <div class="project-notes">Joint DAGS+DS. Needs scope.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Multi-Transmit (NextGen)</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-MSD">MSD</span>
+                        <span>Lex / Aspen</span>
+                    </div>
+                    <div class="project-notes">MSD in progress.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>NG Handoff (Fastlane)</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Active">Active</span>
+                        <span>Carla</span>
+                    </div>
+                    <div class="project-notes">Carla 40%.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Nexus</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-???">???</span>
+                        <span>Chad / Brad</span>
+                    </div>
+                    <div class="project-notes">Scope unclear.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>SecOps EVDDL</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Active">Active</span>
+                        <span>Aspen / Brad</span>
+                    </div>
+                    <div class="project-notes">Aspen 50% SE.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Darksaber</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-I&T">I&T</span>
+                        <span>Brad</span>
+                    </div>
+                    <div class="project-notes">Dev done. I&T starts Apr 21.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>SAR (MGP RA Upgrade)</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Active">Active</span>
+                        <span>Chad</span>
+                    </div>
+                    <div class="project-notes">Chad 50% design.</div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Librarian Backup</h3>
+                    <div class="project-meta">
+                        <span class="phase-badge phase-Dev">Dev</span>
+                        <span>Aspen / Chad</span>
+                    </div>
+                    <div class="project-notes">Design done Apr 3. Dev Apr 3-17. Go-live Jun.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: DS Projects -->
+        <section>
+            <h2>🔧 DS Projects (April 2026)</h2>
+            <ul style="list-style: none; font-size: 14px;">
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">1. <strong>SecOps 2.0 (Cyber)</strong><span style="color: #666;"> — Dan</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">2. <strong>SecOps Inc 14 (DDL 2/3)</strong><span style="color: #666;"> — Dan</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">3. <strong>DAF NIST 800-171 r3</strong><span style="color: #666;"> — Conor</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">4. <strong>DAF06 FEGS</strong><span style="color: #666;"> — Lex</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">5. <strong>Insights in the DAF</strong><span style="color: #666;"> — Conor</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">6. <strong>DAF02 CGS</strong><span style="color: #666;"> — Conor</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">7. <strong>NextGen/DAF04 Inc 1</strong><span style="color: #666;"> — MVH</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">8. <strong>DAF32 DaaS</strong><span style="color: #666;"> — Lex</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">9. <strong>KSAT/Lurpak RAP</strong><span style="color: #666;"> — MVH</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">10. <strong>Kilt Stars Demo</strong><span style="color: #666;"> — Karen</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">11. <strong>DAF08 Contec Antenna</strong><span style="color: #666;"> — Dan</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">12. <strong>Cortex:Vantor Scheduling</strong><span style="color: #666;"> — Multiple</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">13. <strong>WV2D Increment C</strong><span style="color: #666;"> — MVH</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">14. <strong>Multi-Transmit</strong><span style="color: #666;"> — Lex</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">15. <strong>Darksaber</strong><span style="color: #666;"> — Lex</span></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid #eee;">16. <strong>SAR (MGP RA)</strong><span style="color: #666;"> — Karen</span></li>
+                <li style="padding: 8px 0;">17. <strong>DAF Email Replacement</strong><span style="color: #666;"> — Joe</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 3: People × Project Matrix -->
+        <section>
+            <h2>👥 DAGS Team Allocation Matrix (April 2026)</h2>
+
+            <h3 style="font-size: 16px; color: #1C7293; margin: 24px 0 12px 0;">Solutions Engineers</h3>
+            <div class="heatmap-grid">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Person</th>
+                            <th>WV2D</th>
+                            <th>SecOps Leg</th>
+                            <th>SecOps EVDDL</th>
+                            <th>Lib Backup</th>
+                            <th>Multi-Tx</th>
+                            <th>AURA</th>
+                            <th>Cyber</th>
+                            <th>Cortex NG</th>
+                            <th>FTO</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="person-name">Kyle</td>
+                            <td><div class="allocation-cell allocation-high">100%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Aspen</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">50%</div></td>
+                            <td><div class="allocation-cell allocation-low">30%</div></td>
+                            <td><div class="allocation-cell allocation-low">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Josh</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">50%</div></td>
+                            <td><div class="allocation-cell allocation-medium">50%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="font-size: 16px; color: #1C7293; margin: 24px 0 12px 0;">Developers</h3>
+            <div class="heatmap-grid">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Person</th>
+                            <th>AURA</th>
+                            <th>WV2D</th>
+                            <th>SecOps</th>
+                            <th>NG Hoff</th>
+                            <th>SAR/Lib</th>
+                            <th>Darksaber</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="person-name">Jeff</td>
+                            <td><div class="allocation-cell allocation-high">100%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Carla</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-medium">45%</div></td>
+                            <td><div class="allocation-cell allocation-medium">40%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Chad</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">50%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">50%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td class="total-cell total-100">100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3b: DS Team Allocation Matrix -->
+        <section>
+            <h2>👥 DS Team Allocation Matrix (April 2026)</h2>
+
+            <div class="heatmap-grid" style="overflow-x: auto;">
+                <table class="matrix-table" style="font-size: 11px;">
+                    <thead>
+                        <tr>
+                            <th style="min-width:80px;">Person</th>
+                            <th>NIST 800-171</th>
+                            <th>DAF06 FEGS</th>
+                            <th>DAF02 CGS</th>
+                            <th>DAF32 DaaS</th>
+                            <th>Insights DAF</th>
+                            <th>WV2D Inc C</th>
+                            <th>Darksaber</th>
+                            <th>Multi-Tx</th>
+                            <th>Cortex Sched</th>
+                            <th>SecOps 2.0</th>
+                            <th>Kilt Stars</th>
+                            <th>DAF08 Contec</th>
+                            <th>Email Repl</th>
+                            <th>KTLO HW</th>
+                            <th>KSAT RAP</th>
+                            <th>Rebrand</th>
+                            <th>SAR</th>
+                            <th>NextGen DAF04</th>
+                            <th>LLT Chg</th>
+                            <th>DAF89 RAP</th>
+                            <th>Xform/OMTP</th>
+                            <th>Backlog TD</th>
+                            <th>PLT/MSW</th>
+                            <th>FTO Ovhd</th>
+                            <th>Custodian</th>
+                            <th>Nexus Priv</th>
+                            <th>Ops/Other</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="person-name">Adam</td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">25%</div></td>
+                            <td class="total-cell total-over">110%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Conor</td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-medium">25%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">3%</div></td>
+                            <td><div class="allocation-cell allocation-0">3%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-medium">21%</div></td>
+                            <td class="total-cell total-over">217%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Dan</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-medium">25%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td class="total-cell total-over">125%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Joe</td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td class="total-cell total-over">110%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Karen</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td class="total-cell total-over">130%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Lex</td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-medium">20%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-medium">25%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-low">15%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td class="total-cell total-over">130%</td>
+                        </tr>
+                        <tr>
+                            <td class="person-name">Michael V</td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-high">30%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">5%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">—</div></td>
+                            <td><div class="allocation-cell allocation-0">10%</div></td>
+                            <td class="total-cell total-over">110%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 12px; padding: 12px 16px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                <strong style="color: #856404;">⚠️ Capacity Alerts:</strong>
+                <span style="color: #856404;"> <strong>Conor</strong> at 217% (20 projects) | <strong>Karen</strong> at 130% (14 projects) | <strong>Lex</strong> at 130% (11 projects) | <strong>Dan</strong> at 125% (10 projects) | <strong>Adam</strong> at 110% (12 projects) | <strong>Joe</strong> at 110% (11 projects) | <strong>Michael V</strong> at 110% (12 projects)</span>
+            </div>
+        </section>
+
+        <!-- Section 4: DAGS Timeline -->
+        <section>
+            <h2>📅 DAGS Timeline — Q2 2026</h2>
+            <div class="timeline-container">
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th class="month-header">APR</th>
+                            <th class="month-header">MAY</th>
+                            <th class="month-header">JUN</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SecOps Inc 12 (Legacy)</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">Brad</td>
+                        </tr>
+                        <tr>
+                            <td>WV2D Increment C</td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td class="timeline-owner">Kyle / Chad</td>
+                        </tr>
+                        <tr>
+                            <td>AURA (Auto Min Acct)</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td class="timeline-owner">Josh / Jeff</td>
+                        </tr>
+                        <tr>
+                            <td>Cortex NextGen Change</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Lex / MVH</td>
+                        </tr>
+                        <tr>
+                            <td>Multi-Transmit (NextGen)</td>
+                            <td><span class="timeline-bar bar-MSD">MSD</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">Lex / Aspen</td>
+                        </tr>
+                        <tr>
+                            <td>NG Handoff (Fastlane)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Carla</td>
+                        </tr>
+                        <tr>
+                            <td>Nexus</td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td class="timeline-owner">Chad / Brad</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps EVDDL</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Aspen / Brad</td>
+                        </tr>
+                        <tr>
+                            <td>Darksaber</td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td class="timeline-owner">Brad</td>
+                        </tr>
+                        <tr>
+                            <td>SAR (MGP RA Upgrade)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Chad</td>
+                        </tr>
+                        <tr>
+                            <td>Librarian Backup</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td class="timeline-owner">Aspen / Chad</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: DS Timeline -->
+        <section>
+            <h2 style="color: #37474F;">🔧 DS Timeline — Q2 2026</h2>
+            <div class="timeline-container">
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th style="background: #37474F;">Project</th>
+                            <th class="month-header" style="background: #37474F;">APR</th>
+                            <th class="month-header" style="background: #37474F;">MAY</th>
+                            <th class="month-header" style="background: #37474F;">JUN</th>
+                            <th style="background: #37474F;">Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SecOps 2.0 (Cyber)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Dan</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps Inc 14 (DDL 2/3)</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td class="timeline-owner">Dan</td>
+                        </tr>
+                        <tr>
+                            <td>DAF NIST 800-171 r3</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>DAF06 FEGS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>Insights in the DAF</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>DAF02 CGS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>NextGen/DAF04 Inc 1</td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">MVH</td>
+                        </tr>
+                        <tr>
+                            <td>DAF32 DaaS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>WV2D Increment C</td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td class="timeline-owner">MVH</td>
+                        </tr>
+                        <tr>
+                            <td>Multi-Transmit</td>
+                            <td><span class="timeline-bar bar-MSD">MSD</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>Darksaber</td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>DAF Pipeline</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>SAR (MGP RA)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Karen</td>
+                        </tr>
+                        <tr>
+                            <td>Cortex:Vantor Scheduling</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Multiple</td>
+                        </tr>
+                        <tr>
+                            <td>Kilt Stars Demo</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Karen</td>
+                        </tr>
+                        <tr>
+                            <td>DAF Email Replacement</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td class="timeline-owner">Joe</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: Combined DARS Timeline -->
+        <section>
+            <h2>🌐 Combined DARS Timeline — Q2 2026</h2>
+            <div class="timeline-container">
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th class="month-header">APR</th>
+                            <th class="month-header">MAY</th>
+                            <th class="month-header">JUN</th>
+                            <th>Team</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #F0F7FA;">
+                            <td colspan="6" style="font-weight: 700; color: #065A82; padding: 10px 12px;">DAGS</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps Inc 12 (Legacy)</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Brad</td>
+                        </tr>
+                        <tr>
+                            <td>WV2D Increment C</td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS+DS</td>
+                            <td class="timeline-owner">Kyle / Chad</td>
+                        </tr>
+                        <tr>
+                            <td>AURA (Auto Min Acct)</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Josh / Jeff</td>
+                        </tr>
+                        <tr>
+                            <td>Cortex NextGen Change</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS+DS</td>
+                            <td class="timeline-owner">Lex / MVH</td>
+                        </tr>
+                        <tr>
+                            <td>Multi-Transmit (NextGen)</td>
+                            <td><span class="timeline-bar bar-MSD">MSD</span></td>
+                            <td><span class="timeline-bar bar-FDR">FDR</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS+DS</td>
+                            <td class="timeline-owner">Lex / Aspen</td>
+                        </tr>
+                        <tr>
+                            <td>NG Handoff (Fastlane)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Carla</td>
+                        </tr>
+                        <tr>
+                            <td>Nexus</td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td><span class="timeline-bar bar-unknown">???</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Chad / Brad</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps EVDDL</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Aspen / Brad</td>
+                        </tr>
+                        <tr>
+                            <td>Darksaber</td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-IT">I&T</span></td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS+DS</td>
+                            <td class="timeline-owner">Brad</td>
+                        </tr>
+                        <tr>
+                            <td>SAR (MGP RA Upgrade)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS+DS</td>
+                            <td class="timeline-owner">Chad</td>
+                        </tr>
+                        <tr>
+                            <td>Librarian Backup</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td style="font-size: 11px; color: #666;">DAGS</td>
+                            <td class="timeline-owner">Aspen / Chad</td>
+                        </tr>
+                        <tr style="background: #F0F7FA;">
+                            <td colspan="6" style="font-weight: 700; color: #37474F; padding: 10px 12px;">DS (DS-Only Projects)</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps 2.0 (Cyber)</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Dan</td>
+                        </tr>
+                        <tr>
+                            <td>SecOps Inc 14 (DDL 2/3)</td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td><span class="timeline-bar bar-Dev">Dev</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Dan</td>
+                        </tr>
+                        <tr>
+                            <td>DAF NIST 800-171 r3</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>DAF06 FEGS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>Insights in the DAF</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>DAF02 CGS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                        <tr>
+                            <td>NextGen/DAF04 Inc 1</td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">MVH</td>
+                        </tr>
+                        <tr>
+                            <td>DAF32 DaaS</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Lex</td>
+                        </tr>
+                        <tr>
+                            <td>KSAT/Lurpak RAP</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">MVH</td>
+                        </tr>
+                        <tr>
+                            <td>Kilt Stars Demo</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Karen</td>
+                        </tr>
+                        <tr>
+                            <td>DAF08 Contec Antenna</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Dan</td>
+                        </tr>
+                        <tr>
+                            <td>Cortex:Vantor Scheduling</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Multiple</td>
+                        </tr>
+                        <tr>
+                            <td>KTLO: Eng HW</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Adam</td>
+                        </tr>
+                        <tr>
+                            <td>Vantor Re-Branding</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Adam</td>
+                        </tr>
+                        <tr>
+                            <td>DAF Email Replacement</td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td><span class="timeline-bar bar-Active">Active</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Joe</td>
+                        </tr>
+                        <tr>
+                            <td>DAF Pipeline</td>
+                            <td><span class="timeline-bar bar-Rollout">Rollout</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td><span class="timeline-bar bar-Done">Done</span></td>
+                            <td style="font-size: 11px; color: #666;">DS</td>
+                            <td class="timeline-owner">Conor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 7: Key Risks & Milestones -->
+        <section>
+            <h2>⚡ Key Risks & Milestones</h2>
+            <div class="risks-milestones">
+                <div>
+                    <h3 style="font-size: 16px; color: #c0392b; margin-bottom: 12px;">⚠️ Critical Allocations</h3>
+                    <div class="risk-item">
+                        <span class="risk-icon">🔴</span>
+                        <strong>Conor</strong> — 217% over-allocated (NIST, DAF02, Insights + ops)
+                    </div>
+                    <div class="risk-item" style="margin-top: 8px;">
+                        <span class="risk-icon">🟠</span>
+                        <strong>Lex</strong> — 130% over-allocated (Darksaber, Multi-Tx, DAF06, DAF32)
+                    </div>
+                    <div class="risk-item" style="margin-top: 8px;">
+                        <span class="risk-icon">🟠</span>
+                        <strong>Karen</strong> — 130% over-allocated (Kilt Stars, SAR + ops)
+                    </div>
+                    <div class="risk-item" style="margin-top: 8px;">
+                        <span class="risk-icon">🟠</span>
+                        <strong>Dan</strong> — 125% over-allocated (SecOps Inc 14, SecOps 2.0, DAF08)
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 16px; color: #065A82; margin-bottom: 12px;">🎯 April Milestones</h3>
+                    <div class="milestone-item">
+                        <span class="milestone-icon">✓</span>
+                        <strong>SecOps Legacy (Inc 12)</strong> — Go-live ~April 20
+                    </div>
+                    <div class="milestone-item" style="margin-top: 8px;">
+                        <span class="milestone-icon">✓</span>
+                        <strong>Darksaber</strong> — I&T phase starts April 21
+                    </div>
+                    <div class="milestone-item" style="margin-top: 8px;">
+                        <span class="milestone-icon">→</span>
+                        <strong>AURA Development</strong> — In progress, complete May 15
+                    </div>
+                    <div class="milestone-item" style="margin-top: 8px;">
+                        <span class="milestone-icon">→</span>
+                        <strong>WV2D Inc C</strong> — FDR in progress, Dev starts May
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 20px; color: white; font-size: 12px;">
+            <p>DARS Solutions Dashboard — April 2026 | Last Updated: March 23, 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Print functionality
+        document.querySelector('.btn-print').addEventListener('click', function() {
+            window.print();
+        });
+
+        // Tooltip functionality for allocation cells (optional enhancement)
+        document.querySelectorAll('.allocation-cell').forEach(cell => {
+            if (cell.textContent !== '—') {
+                cell.style.cursor = 'pointer';
+                cell.title = 'Click for details';
+            }
+        });
+    </script>
+</body>
+</html>
